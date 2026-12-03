@@ -53,7 +53,7 @@ python -m pip install "epgu-api[xml]"
 синтетические, ключ и сертификат для прогона не нужны.
 
 ```console
-python examples/mock_roundtrip.py
+python -X utf8 examples/mock_roundtrip.py
 ```
 
 ## Организация / информационная система
@@ -276,7 +276,7 @@ HTTP-ошибки доступны как `HttpError`, прикладные JSON
 ```console
 python -m pip install -e ".[dev]"
 python -m pytest
-python examples/mock_roundtrip.py
+python -X utf8 examples/mock_roundtrip.py
 python -m build
 python -m twine check dist/*
 ```

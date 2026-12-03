@@ -28,4 +28,4 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e ".[test,xml]"
       - run: python -m pytest -o pythonpath=
-      - run: python examples/mock_roundtrip.py
+      - run: python -X utf8 examples/mock_roundtrip.py
