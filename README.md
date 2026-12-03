@@ -25,9 +25,6 @@
 - Python 3.10–3.14. Для базового клиента достаточно `httpx`.
 
 Общий набор операций сопоставим с [Go SDK от ofstudio](https://github.com/ofstudio/go-api-epgu).
-В Go SDK также есть специализированные контракты СФР `10000000109` и
-`60013502`. В этом пакете для таких услуг можно использовать общий клиент
-с самостоятельно подготовленным пакетом документов по контракту услуги.
 
 ## Установка
 
@@ -45,6 +42,75 @@ python -m pip install "epgu-api[xml]"
 
 `pycades` поставляется с КриптоПро CSP и не публикуется в PyPI. Без него
 используйте `CallableSigner` или заранее полученный access token.
+
+## Проверка XML по комплекту XSD
+
+Если основной файл XSD ссылается на другие схемы через `xs:import` или
+`xs:include`, передайте весь комплект, сохраняя относительные пути.
+Валидатор читает только переданные схемы и поддерживает имена файлов с кириллицей.
+
+```python
+from pathlib import Path
+
+from epgu import validate_xml_bundle
+
+schema_dir = Path("schemas")
+schemas = {
+    path.relative_to(schema_dir).as_posix(): path.read_bytes()
+    for path in schema_dir.rglob("*.xsd")
+}
+validate_xml_bundle(
+    Path("req.xml").read_bytes(),
+    entrypoint="service/request.xsd",
+    schemas=schemas,
+)
+```
+
+Для одной автономной схемы подходит `validate_xml(xml, xsd)`.
+Схемы СФР с кириллицей в URI пространств имён проверяются с
+`allow_namespace_iris=True`.
+
+## СФР: доставка пенсии (10000000109 и 60013502)
+
+`epgu.services.sfr_pension` строит `req_{guid}.xml` и `trans_{guid}.xml`
+для личной подачи с выплатой пенсии через российский банк по паспорту РФ.
+Для подачи через представителя, Почту России и других вариантов можно
+передать собственный бизнес-XML в `epgu.services.sfr`.
+
+Обе услуги требуют подтверждённую учётную запись гражданина и допуск ИС.
+Операция состоит из резервирования номера и порционной загрузки ZIP.
+
+```python
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from epgu.services.sfr import pension_delivery_meta
+from epgu.services.sfr_pension import build_pension_bank_archive
+
+meta = pension_delivery_meta(okato)
+order_id = client.create_order(meta)
+archive = build_pension_bank_archive(
+    application,  # PensionDeliveryApplication с данными, введёнными заявителем
+    okato=okato,
+    oktmo=oktmo,
+    order_id=order_id,
+    request_id=uuid4(),
+    prepared_at=datetime.now(timezone.utc),
+)
+response = client.push_chunked(meta.to_payload(), archive.to_bytes(), order_id=order_id)
+```
+
+Для `60013502` используются `zird_meta`, `ZirdApplication` и
+`build_zird_bank_archive`. В транспортном XML ЗИРД 1.0.2 передаются
+`SNILS` и `FRGUTargetId=364359127`. Идентификатор ФРГУ внутри XML отличен
+от `targetCode=-60013502` в HTTP. Код территориального органа СФР в бизнес-XML
+состоит из трёх цифр, а код документа берётся из справочника СФР.
+
+Форматы сверены локально с XSD. HTTP-сценарии проверены на синтетических
+ответах. Спецификации доступны в [каталоге API Госуслуг](https://partners.gosuslugi.ru/catalog/api_for_gu).
+
+Минимальные примеры расхождений в `60013502` собраны в
+[заметках о контракте СФР](https://github.com/yellow444/python-epgu/blob/v0.6.0/docs/sfr-contract-notes.md).
 
 ## Быстрый пример без доступа к Госуслугам
 

@@ -49,9 +49,9 @@ from .models import (
     OrdersPage,
     OrderStatus,
 )
-from .xml_validation import validate_xml
+from .xml_validation import validate_xml, validate_xml_bundle
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "__version__",
@@ -68,6 +68,7 @@ __all__ = [
     "DictionaryItem",
     "DictionaryResult",
     "validate_xml",
+    "validate_xml_bundle",
     # контуры
     "Env",
     "TEST",

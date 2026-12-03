@@ -7,12 +7,14 @@
 загрузить затем дождаться статуса».
 """
 
-from . import fssp, goskey
+from . import fssp, goskey, sfr, sfr_pension
 from .submit import GoskeySubmitResult, SubmitResult, submit_application, submit_goskey
 
 __all__ = [
     "fssp",
     "goskey",
+    "sfr",
+    "sfr_pension",
     "submit_application",
     "submit_goskey",
     "SubmitResult",
