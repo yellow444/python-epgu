@@ -3,16 +3,26 @@
 Проверка воспроизводится локально. Для неё достаточно синтетических данных,
 Go-клиента и схем из указанного ниже коммита.
 
-## Go-клиент отправляет код ФРГУ другой услуги
+## Код ФРГУ для доставки пенсии
 
 На коммите `9829c3514b3c2da78ee53286c775e1273220ed2e` генератор
 `NewService(...).Archive(...)` кладёт в транспортный XML
-`FRGUTargetId=10002953957`. Это значение относится к услуге `10000000109`.
+`FRGUTargetId=10002953957`, который также указан в спецификации доставки пенсии
+для `10000000109`.
 Для `60013502` таблица 4.2 спецификации ЗИРД v1.0 и транспортный пример
 в репозитории указывают `364359127`.
 [Константа Go](https://github.com/ofstudio/go-api-epgu/blob/9829c3514b3c2da78ee53286c775e1273220ed2e/services/sfr/zird-60013502/service.go#L13-L18) ·
 [Транспортный пример](https://github.com/ofstudio/go-api-epgu/blob/9829c3514b3c2da78ee53286c775e1273220ed2e/services/sfr/zird-60013502/doc/trans-example.xml#L9) ·
 [Спецификация ЗИРД v1.0](https://github.com/ofstudio/go-api-epgu/blob/9829c3514b3c2da78ee53286c775e1273220ed2e/services/sfr/zird-60013502/doc/Specifikaciya_API_EPGU_Prilozhenie_60013502_Dostavka_pensii_v1.0.docx)
+
+В версии SDK 0.6.0 использовалось значение `364359127` из таблицы ЗИРД. Мы
+ошибочно сочли `10002953957` дефектом Go-клиента. Код `364359127` также указан
+в официальной спецификации назначения пенсии `60019724`. По сообщению
+ofstudio, заявление ЗИРД с `10002953957` дошло до конечного успешного статуса
+на тестовом пользователе ведомства. В версии 0.6.1 SDK использует
+`10002953957`. Официальное уточнение для ЗИРД ожидается.
+[Спецификация назначения пенсии](https://gu-st.ru/content/partners/api_for_gu/Specifikaciya_API_EPGU_Prilozhenie_60019724_Naznachenie_pensii_v1.3.docx) ·
+[Результат проверки ofstudio на TEST](https://github.com/ofstudio/go-api-epgu/issues/2#issuecomment-7432608849)
 
 XSD описывает `FRGUTargetId` как строку до 20 символов. При подстановке
 каждого из двух значений в один и тот же XML схема его принимает.
@@ -105,7 +115,7 @@ func main() {
     <t:ExternalRegistrationNumber>42</t:ExternalRegistrationNumber>
     <t:ExternalRegistrationDate>2026-12-03</t:ExternalRegistrationDate>
   </t:ExternalRegistrationData>
-  <t:FRGUTargetId>364359127</t:FRGUTargetId>
+  <t:FRGUTargetId>10002953957</t:FRGUTargetId>
   <t:ApplicationFileName>req_12345678-0000-4000-8000-012345678901.xml</t:ApplicationFileName>
 </z:Request>
 ```
@@ -114,5 +124,5 @@ func main() {
 валидатора. Первая меняет оба URI с `1.0.2` на `1.0.0`. Вторая заменяет
 `t:SNILS` на `t:RegNum`, оставляя остальной документ прежним.
 
-Эти результаты получены при генерации XML и локальной проверке по XSD.
-Поведение живого API для ошибочных вариантов не проверялось.
+Проверка вариантов `1.0.0` и `RegNum` выполнена локально по XSD. Прогон с
+успешным статусом в TEST относится к коду ФРГУ, как описано выше.

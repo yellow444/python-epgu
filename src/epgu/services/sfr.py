@@ -20,7 +20,7 @@ _TYPES_NS = "urn://cmv.pfr.ru/types/1.0.1"
 _FRGU_TARGET_CODE = "10002953957"
 _ZIRD_NS = "urn://iis.ecp.ru/zird/1.0.2"
 _ZIRD_TYPES_NS = "urn://iis.ecp.ru/zird/types/1.0.2"
-_ZIRD_FRGU_TARGET_CODE = "364359127"
+_ZIRD_FRGU_TARGET_CODE = "10002953957"
 
 
 @dataclass(frozen=True)

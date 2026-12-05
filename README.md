@@ -102,15 +102,16 @@ response = client.push_chunked(meta.to_payload(), archive.to_bytes(), order_id=o
 
 Для `60013502` используются `zird_meta`, `ZirdApplication` и
 `build_zird_bank_archive`. В транспортном XML ЗИРД 1.0.2 передаются
-`SNILS` и `FRGUTargetId=364359127`. Идентификатор ФРГУ внутри XML отличен
-от `targetCode=-60013502` в HTTP. Код территориального органа СФР в бизнес-XML
+`SNILS` и `FRGUTargetId=10002953957`. С этим кодом, по сообщению автора Go-клиента,
+заявление дошло до успешного конечного статуса в TEST.
+В HTTP по-прежнему передаётся `targetCode=-60013502`. Код территориального органа СФР в бизнес-XML
 состоит из трёх цифр, а код документа берётся из справочника СФР.
 
 Форматы сверены локально с XSD. HTTP-сценарии проверены на синтетических
 ответах. Спецификации доступны в [каталоге API Госуслуг](https://partners.gosuslugi.ru/catalog/api_for_gu).
 
 Минимальные примеры расхождений в `60013502` собраны в
-[заметках о контракте СФР](https://github.com/yellow444/python-epgu/blob/v0.6.0/docs/sfr-contract-notes.md).
+[заметках о контракте СФР](https://github.com/yellow444/python-epgu/blob/v0.6.1/docs/sfr-contract-notes.md).
 
 ## Быстрый пример без доступа к Госуслугам
 

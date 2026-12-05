@@ -62,7 +62,7 @@ ZIRD = ZirdApplication(
             "urn://cmv.pfr.ru/zdp/1.0.1",
             "http://пф.рф/ВЗЛ/ЗДП/2016-04-15",
         ),
-        ("60013502", "364359127", "urn://iis.ecp.ru/zird/1.0.2", "http://пф.рф/ЗИРД/2025-05-01"),
+        ("60013502", "10002953957", "urn://iis.ecp.ru/zird/1.0.2", "http://пф.рф/ЗИРД/2025-05-01"),
     ],
 )
 def test_sfr_sends_service_specific_archive_after_reserving_id(
