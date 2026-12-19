@@ -13,6 +13,13 @@
 
 **Выберите инструмент.** Используйте `epgu-api` в своём Python-коде, [EPGU](https://github.com/yellow444/epgu) как REST-шлюз с веб-интерфейсом и реестром услуг или [EPGU Bell](https://github.com/yellow444/epgu-bell) для выгрузки уведомлений в 1С, Битрикс24 и другие системы.
 
+## Полезно? Поставьте звезду на GitHub
+
+[![Звёзды GitHub](https://img.shields.io/github/stars/yellow444/python-epgu?style=flat&logo=github&label=Stars)](https://github.com/yellow444/python-epgu#start-of-content)
+[![Клонирования и просмотры за 7 дней](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyellow444%2Fepgu%2Ftraffic-badges%2Fpython-epgu.json&cacheSeconds=3600)](https://github.com/yellow444/epgu/tree/traffic-badges)
+
+**Веб-студиям и 1С-франчайзи** · [Обсудить внедрение на субподряде](https://t.me/magnMaks) · [Гайд по интеграции уведомлений Bell](https://github.com/yellow444/epgu-bell/blob/main/docs/INTEGRATIONS.md)
+
 ## Возможности
 
 - `EpguClient`: резервирование номера, прямая или порционная загрузка, статусы,
@@ -27,8 +34,6 @@
   доступа.
 - Типизированные контракты ФССП и Госключа, чтение сообщений и файлов Госпочты.
 - Python 3.10–3.14. Для базового клиента достаточно `httpx`.
-
-Общий набор операций сопоставим с [Go SDK от ofstudio](https://github.com/ofstudio/go-api-epgu).
 
 ## Установка
 
