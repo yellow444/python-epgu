@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "epgu-api"
-version = "0.6.1"
+version = "0.6.2"
 description = "Python-клиент API Госуслуг (ЕПГУ/ЕСИА): подача заявлений, статусы, файлы - для граждан и организаций"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -71,6 +71,9 @@ Issues = "https://github.com/yellow444/python-epgu/issues"
 Documentation = "https://github.com/yellow444/python-epgu#epgu-api"
 Changelog = "https://github.com/yellow444/python-epgu/blob/main/CHANGELOG.md"
 EPGU = "https://github.com/yellow444/epgu"
+"Commercial Support" = "https://t.me/magnMaks"
+"EPGU Documentation" = "https://github.com/yellow444/epgu/blob/main/project/docs/README.md"
+"EPGU Bell" = "https://github.com/yellow444/epgu-bell"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/epgu"]

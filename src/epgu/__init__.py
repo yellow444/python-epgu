@@ -51,7 +51,7 @@ from .models import (
 )
 from .xml_validation import validate_xml, validate_xml_bundle
 
-__version__ = "0.6.1"
+__version__ = "0.6.2"
 
 __all__ = [
     "__version__",
